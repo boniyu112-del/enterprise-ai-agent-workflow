@@ -1,0 +1,217 @@
+# Enterprise AI Agent Workflow & Voice Assistant
+
+A locally hosted AI application engineering portfolio project
+that integrates workflow automation, REST APIs, knowledge retrieval,
+LLM tool calling, MCP, and speech-based interaction.
+
+The project uses synthetic knowledge-base data and local inference.
+No paid LLM API was required for the demonstrated test runs.
+
+## Key Features
+
+- 10 importable n8n workflows
+- FastAPI service integration and webhook automation
+- Local Qwen3 inference through Ollama
+- Keyword-based retrieval-augmented generation (RAG)
+- AI Agent tool-call validation
+- MCP Server and MCP Client integration
+- Windows offline speech recognition and speech synthesis
+- Evidence-based answers with source citations
+- Explicit handling of missing evidence and rejected tool calls
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Input WAV] --> B[Windows Speech Recognition]
+    B --> C[n8n Webhook]
+    C --> D[Qwen3 Agent]
+    D --> E{Validate Tool Call}
+    E -->|Approved| F[MCP Client]
+    E -->|Rejected| K[Controlled Response]
+    F --> G[MCP Server]
+    G --> H[FastAPI Knowledge Search]
+    H --> I[Synthetic Knowledge Base]
+    H --> J{Knowledge Evidence}
+    J -->|Found| L[LLM Answer Generation]
+    J -->|Not Found| K
+    L --> M[Webhook Response]
+    K --> M
+    M --> N[Windows Text to Speech]
+    N --> O[Audio Playback]
+```
+
+## Workflow Catalogue
+
+| Lab | Capability |
+|---|---|
+| 01 | Basic workflow automation |
+| 02 | FastAPI integration |
+| 03 | Webhook automation |
+| 04 | Knowledge search |
+| 05 | Local LLM integration |
+| 06 | AI Agent direct HTTP tool calling |
+| 07A | MCP Server |
+| 07B | MCP Client |
+| 07C | AI Agent with MCP |
+| 08 | Voice AI Assistant |
+
+## Technology Stack
+
+- Python 3.13
+- FastAPI and Pydantic
+- Uvicorn
+- n8n 3.7.6
+- Docker Desktop
+- Ollama
+- Qwen3 4B Instruct
+- Windows PowerShell and System.Speech
+- Git
+
+## Project Structure
+
+```text
+enterprise-ai-agent-workflow/
+??? workflows/
+??? src/
+?   ??? main.py
+?   ??? rag_api.py
+??? scripts/
+?   ??? voice_assistant.ps1
+??? tests/
+?   ??? test_backend.py
+??? examples/
+?   ??? knowledge_base/
+??? docs/
+??? requirements.txt
+??? .gitignore
+??? README.md
+```
+
+## Getting Started
+
+The tested environment is Windows with Docker Desktop,
+Windows PowerShell, Python 3.13 and Ollama.
+
+### 1. Install Python dependencies
+
+Run from the project root:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 2. Start the backend services
+
+Terminal 1:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000
+```
+
+Terminal 2:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.rag_api:app --host 127.0.0.1 --port 8001
+```
+
+Ensure both ports are available. If alternative ports are used,
+update the corresponding HTTP Request nodes in n8n.
+
+### 3. Prepare the local language model
+
+```powershell
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama list
+```
+
+Start Ollama if it is not already running.
+
+The workflows expect Ollama to be reachable from Docker at
+`http://host.docker.internal:11434`.
+
+### 4. Start n8n
+
+Use a fresh local container and a dedicated data volume.
+
+```powershell
+docker run -d --name n8n-portfolio -p 127.0.0.1:5678:5678 -v n8n_portfolio_data:/home/node/.n8n docker.n8n.io/n8nio/n8n@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4
+```
+
+The verified local n8n version is 3.7.6.
+The image reference may require downloading on a new machine.
+
+Open `http://localhost:5678` and complete the local owner setup.
+
+### 5. Import workflows
+
+```powershell
+docker cp .\workflows n8n-portfolio:/tmp/portfolio-workflows
+docker exec -u node n8n-portfolio n8n import:workflow --separate --input=/tmp/portfolio-workflows/
+docker exec -u node n8n-portfolio n8n list:workflow
+```
+
+Import into a fresh instance to avoid conflicts with existing workflows.
+
+Confirm that the backend endpoints are reachable from Docker.
+The MCP Client uses the container's internal port 5678.
+
+### 6. Run the Voice AI demonstration
+
+In n8n, start Lab 07A MCP Server in test mode.
+Then start Lab 08 Voice AI Assistant in test mode.
+
+Immediately execute:
+
+```powershell
+.\scripts\voice_assistant.ps1 -Demo
+```
+
+Expected result:
+
+- Speech recognition extracts the question.
+- The AI Agent searches the synthetic knowledge base.
+- The response cites `it_incident.md`, line 7.
+- The answer is synthesized into a WAV file and played.
+
+The speech script requires the installed English Windows
+speech recognizer and Microsoft Zira Desktop voice.
+
+The test webhooks must be restarted for each demonstration.
+
+### 7. Run automated tests
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+```
+
+## Validation Results
+
+| Validation | Result |
+|---|---|
+| Backend unit tests | 9/9 passed |
+| Backend HTTP smoke tests | 7/7 passed |
+| Workflow import into a separate n8n instance | 10/10 passed |
+| Direct AI Agent and independent RAG backend | Passed |
+| AI Agent with MCP and independent RAG backend | Passed |
+| Independent Voice AI demonstration | Passed |
+| Original lab voice business scenarios | 3/3 passed |
+
+See [Validation Report](docs/validation.md) for test scope
+and limitations.
+
+## Security and Limitations
+
+- Only synthetic demonstration data is included.
+- The workflows are intended for local testing.
+- Webhook authentication is not configured for public deployment.
+- The knowledge search uses keyword matching, not embeddings or
+  a vector database.
+- Voice interaction uses WAV files, not real-time streaming or telephony.
+- The local model is not assumed to be deterministic.
+- Production readiness, comprehensive adversarial testing,
+  and load testing are outside the verified scope.
+
+This is an AI application engineering portfolio prototype,
+not a production-ready enterprise assistant.

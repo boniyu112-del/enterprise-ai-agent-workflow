@@ -1,0 +1,107 @@
+{
+  "name": "AI Automation Lab 05 - Local LLM Integration",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e7a2845e-7b86-45f0-81cd-d5e5d42ddaf2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:11434/api/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"model\": \"qwen3:4b-instruct-2507-q4_K_M\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"What is 2 + 2? Reply with only the number.\"\n    }\n  ],\n  \"stream\": false,\n  \"options\": {\n    \"num_predict\": 64,\n    \"temperature\": 0\n  }\n}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5e1f5470-98d8-4299-961f-15a4f0034775",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "83f17c44-49ed-4098-886b-85b42029da77",
+              "name": "model",
+              "value": "={{ $json.model.trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "ec916c49-afc3-4232-b0ee-23d14796f23b",
+              "name": "answer",
+              "value": "={{ $json.message.content }}",
+              "type": "string"
+            },
+            {
+              "id": "8d72ab2b-9460-46e0-9ff5-f3672205b6d6",
+              "name": "completed",
+              "value": "={{ $json.done && $json.done_reason === 'stop' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "5a077119-b06f-4d7e-ae1f-6968d98876d8",
+              "name": "duration_ms",
+              "value": "={{ $json.total_duration / 1000000 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "a03f8837-da77-45a2-bd25-5006428f2e76",
+      "name": "Extract AI Response"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Extract AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {}
+}

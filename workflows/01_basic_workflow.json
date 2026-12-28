@@ -1,0 +1,198 @@
+{
+  "name": "AI Automation Lab 01 - Basic Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        0
+      ],
+      "id": "907c77bf-3f35-4d52-93c8-1ed9272023c4",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5f0c3d76-2f35-48cd-b765-1d03fee3c7b2",
+              "name": "task_id",
+              "value": "TASK-001",
+              "type": "string"
+            },
+            {
+              "id": "159acf79-e5ca-4000-9a78-ddcef079748f",
+              "name": "task_type",
+              "value": "data_audit",
+              "type": "string"
+            },
+            {
+              "id": "b7f27c30-20b5-49d0-85ff-3d26b9a3c6bc",
+              "name": "record_count",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "64a894b2-c6bf-40a0-864c-df49ac094fab",
+              "name": "status",
+              "value": "pending",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -96,
+        0
+      ],
+      "id": "bcc6feb4-9791-402f-88ae-afce03847fab",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b8fb06a6-3a31-44bf-af51-7219a9dcd9dd",
+              "leftValue": "={{ $json.record_count }}",
+              "rightValue": 100,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        160,
+        0
+      ],
+      "id": "0b34ddfa-8a54-4027-b7d3-a38326704a13",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9dbfb6f3-fb88-4adf-b16b-62c4fa42aba6",
+              "name": "result",
+              "value": "large_task_detected",
+              "type": "string"
+            },
+            {
+              "id": "3678fbe6-4599-4f2d-86d4-78f7320939b8",
+              "name": "processing_status",
+              "value": "ready_for_processing",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        400,
+        -176
+      ],
+      "id": "8f5b5358-a544-4c8d-bac2-1a8169b56340",
+      "name": "Process Large Task"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a3857432-2584-495c-b06d-6f052686777e",
+              "name": "result",
+              "value": "small_task_detected",
+              "type": "string"
+            },
+            {
+              "id": "b41ed335-c716-4fde-a31f-95f579076121",
+              "name": "processing_status",
+              "value": "ready_for_processing",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        384,
+        96
+      ],
+      "id": "2489f27f-8a02-4c5f-ac33-4a9eda655811",
+      "name": "Edit Fields1"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Process Large Task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {}
+}

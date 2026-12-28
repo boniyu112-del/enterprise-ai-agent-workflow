@@ -1,0 +1,155 @@
+{
+  "name": "AI Automation Lab 02 - FastAPI Integration",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5f3b2d30-40d9-4c01-9717-23e88a9644e8",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/process-task",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"task_id\": \"TASK-002\",\n  \"task_type\": \"data_audit\",\n  \"record_count\":150,\n  \"status\": \"pending\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "10d3fc15-8963-451b-8d7d-fbc2ca4a6733",
+      "name": "HTTP Request",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7c425fe3-be91-4b4f-b8d9-b8d7af442066",
+              "name": "processing_status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "53621800-7433-4174-8a84-6f836b74c881",
+              "name": "error_type",
+              "value": "api_request_failed",
+              "type": "string"
+            },
+            {
+              "id": "8965359b-e1e0-4719-a3a9-666a026a8520",
+              "name": "action",
+              "value": "manual_review_required",
+              "type": "string"
+            },
+            {
+              "id": "4952fb7a-f831-422f-ac55-0027d9bec4b4",
+              "name": "http_status",
+              "value": "={{ $json.error.status }}",
+              "type": "number"
+            },
+            {
+              "id": "8bb4d69a-e600-42df-8b39-baf88aaac025",
+              "name": "error_message",
+              "value": "={{ $json.details.description }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        96
+      ],
+      "id": "638d93e0-c70f-4451-9f81-2d2e44c096f4",
+      "name": "Handle API Error"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "92a7112e-61dd-49ca-a09c-ff4c74a0a986",
+              "name": "api_status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "9afa9d3b-7b44-4d7d-bda5-5598f8fd8a3f",
+              "name": "http_status",
+              "value": 200,
+              "type": "number"
+            },
+            {
+              "id": "eee0e979-536a-4b39-bf71-40ed9280af1d",
+              "name": "action",
+              "value": "continue_processing",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        -96
+      ],
+      "id": "7347217b-491f-49ed-9489-1f05a3998e07",
+      "name": "Handle API Success"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Handle API Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle API Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {}
+}
