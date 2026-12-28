@@ -1,0 +1,33 @@
+services:
+  llm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-agent-cloud-lab-gateway:local
+    command:
+      - python
+      - -m
+      - uvicorn
+      - src.llm_gateway:app
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+    environment:
+      LLM_ENABLE_LIVE: "0"
+      LLM_MAX_ATTEMPTS: "10"
+      LLM_BUDGET_DB: /app/data/budget.db
+    volumes:
+      - llm_budget:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  llm_budget:

@@ -13,7 +13,7 @@ $uri = [uri]$WebhookUrl
 if (
     $uri.Scheme -ne "http" -or
     $uri.Host -notin @("localhost", "127.0.0.1") -or
-    $uri.Port -notin @(5678, 5679) -or
+    $uri.Port -notin @(5678, 5679, 18083) -or
     $uri.AbsolutePath -notin @(
         "/webhook-test/voice-assistant",
         "/webhook/voice-assistant"

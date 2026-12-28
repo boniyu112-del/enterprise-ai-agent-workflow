@@ -1,0 +1,15 @@
+*
+!Dockerfile
+!requirements.txt
+!src/
+!src/**
+!examples/
+!examples/**
+
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
+**/credentials*.json
