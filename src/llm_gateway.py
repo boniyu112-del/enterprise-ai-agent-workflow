@@ -22,6 +22,8 @@ from .chat_security import (
     secure_provider_response,
 )
 
+from .circuit_breaker import CircuitBreaker, CircuitOpen
+
 MAX_REQUEST_BYTES = 32768
 MAX_RESPONSE_BYTES = 262144
 
@@ -106,6 +108,8 @@ def create_app(transport=None, budget=None):
             "provider_enabled": transport is not None
         }
 
+    breaker = CircuitBreaker()
+
     @app.post("/api/chat")
     def chat(body: dict):
         if transport is None or budget is None:
@@ -153,44 +157,64 @@ def create_app(transport=None, budget=None):
             )
 
         try:
-            allowed = budget.reserve()
+            permit = breaker.acquire()
 
-        except sqlite3.Error:
+        except CircuitOpen as exc:
             raise HTTPException(
                 status_code=503,
-                detail="Budget unavailable"
-            )
-
-        if not allowed:
-            raise HTTPException(
-                status_code=429,
-                detail="Attempt budget exhausted"
+                detail="LLM temporarily unavailable",
+                headers={
+                    "Retry-After": str(exc.retry_after)
+                },
             )
 
         try:
-            upstream = transport(payload)
             try:
-                upstream = secure_provider_response(upstream)
+                allowed = budget.reserve()
 
-            except UnsupportedChatContent:
+            except sqlite3.Error:
                 raise HTTPException(
-                    status_code=502,
-                    detail="Invalid LLM response"
+                    status_code=503,
+                    detail="Budget unavailable"
                 )
 
-            return from_openai_response(upstream)
+            if not allowed:
+                raise HTTPException(
+                    status_code=429,
+                    detail="Attempt budget exhausted"
+                )
 
-        except TimeoutError:
-            raise HTTPException(
-                status_code=504,
-                detail="LLM provider timeout"
-            )
+            try:
+                upstream = transport(payload)
+                try:
+                    upstream = secure_provider_response(upstream)
 
-        except Exception:
-            raise HTTPException(
-                status_code=502,
-                detail="LLM provider request failed"
-            )
+                except UnsupportedChatContent:
+                    raise HTTPException(
+                        status_code=502,
+                        detail="Invalid LLM response"
+                    )
+
+                result = from_openai_response(upstream)
+                breaker.record_success(permit)
+                return result
+
+            except TimeoutError:
+                breaker.record_failure(permit)
+                raise HTTPException(
+                    status_code=504,
+                    detail="LLM provider timeout"
+                )
+
+            except Exception:
+                breaker.record_failure(permit)
+                raise HTTPException(
+                    status_code=502,
+                    detail="LLM provider request failed"
+                )
+
+        finally:
+            breaker.cancel(permit)
 
     return app
 
