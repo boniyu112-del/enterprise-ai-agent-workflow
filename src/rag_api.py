@@ -6,8 +6,8 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(title="Portfolio Knowledge Search API")
 
-from src.observability import RequestLoggingMiddleware
-app.add_middleware(RequestLoggingMiddleware, service="rag")
+from src.metrics import install_monitoring
+install_monitoring(app, service="rag")
 
 KB_ROOT = (
     Path(__file__).resolve().parents[1]

@@ -3,8 +3,8 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(title="n8n FastAPI Learning Lab")
 
-from src.observability import RequestLoggingMiddleware
-app.add_middleware(RequestLoggingMiddleware, service="backend")
+from src.metrics import install_monitoring
+install_monitoring(app, service="backend")
 
 
 class TaskRequest(BaseModel):

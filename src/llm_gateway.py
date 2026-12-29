@@ -89,8 +89,8 @@ def openai_transport(api_key):
 def create_app(transport=None, budget=None):
     app = FastAPI(title="Cloud LLM Gateway")
 
-    from src.observability import RequestLoggingMiddleware
-    app.add_middleware(RequestLoggingMiddleware, service="llm")
+    from src.metrics import install_monitoring
+    install_monitoring(app, service="llm")
 
     @app.get("/health")
     def health():

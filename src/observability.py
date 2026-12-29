@@ -67,13 +67,14 @@ def get_request_logger(service):
 class RequestLoggingMiddleware:
     """Collect safe request metadata for HTTP requests."""
 
-    def __init__(self, app, service, logger=None):
+    def __init__(self, app, service, logger=None, metrics=None):
         self.app = app
         self.service = service
         self.logger = logger or get_request_logger(service)
+        self.metrics = metrics
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http":
+        if scope["type"] != "http" or scope.get("path") == "/metrics":
             await self.app(scope, receive, send)
             return
 
@@ -122,6 +123,11 @@ class RequestLoggingMiddleware:
                 "HEAD", "OPTIONS", "CONNECT", "TRACE",
             }:
                 method = "OTHER"
+
+            if self.metrics is not None:
+                self.metrics.observe(
+                    method, route, status_code, duration_ms
+                )
 
             log_request(
                 self.logger,
