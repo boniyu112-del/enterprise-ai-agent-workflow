@@ -1,0 +1,18 @@
+{
+  "query_mode": "expanded",
+  "total_cases": 12,
+  "answerable_cases": 8,
+  "unanswerable_cases": 4,
+  "minimum": {
+    "hit_at_1": 1.0,
+    "hit_at_k": 1.0,
+    "mrr_at_k": 1.0,
+    "citation_validity": 1.0,
+    "negative_no_context_rate": 0.5
+  },
+  "max_api_errors": 0,
+  "inputs": {
+    "evaluation/golden_dataset.json": "aabaf58039901166deb24505162c1eaeab2cf97e055f1e4ac5439b9bb6f81e4d",
+    "examples/knowledge_base/it_incident.md": "bca7cbfa5ec1b56ae0f99d6e7b1da025b53f99eef67b2c5a07631af2d175221f"
+  }
+}

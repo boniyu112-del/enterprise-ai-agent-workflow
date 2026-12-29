@@ -1,0 +1,156 @@
+{
+  "evaluation_type": "offline_retrieval",
+  "top_k": 3,
+  "dataset_sha256": "6ee6ba7198875e161ef673937599e522d76d46b993e396c6a905d7510587e67e",
+  "corpus_sha256": "e5f0dc04118dc073b26c9c2b5486a09579d2cc7e96e88f8684e554defcadd8fd",
+  "summary": {
+    "total_cases": 12,
+    "answerable_cases": 8,
+    "unanswerable_cases": 4,
+    "hit_at_1_count": 4,
+    "hit_at_k_count": 5,
+    "hit_at_1": 0.5,
+    "hit_at_k": 0.625,
+    "mrr_at_k": 0.5625,
+    "citations": 8,
+    "valid_citations": 8,
+    "citation_validity": 1.0,
+    "negative_no_context_count": 2,
+    "negative_no_context_rate": 0.5,
+    "api_errors": 0
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "category": "direct",
+      "answerable": true,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 1,
+      "evidence_rank": 1,
+      "valid_citations": 1,
+      "no_context": false
+    },
+    {
+      "id": "E02",
+      "category": "direct",
+      "answerable": true,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 2,
+      "evidence_rank": 2,
+      "valid_citations": 2,
+      "no_context": false
+    },
+    {
+      "id": "E03",
+      "category": "direct",
+      "answerable": true,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 0,
+      "evidence_rank": null,
+      "valid_citations": 0,
+      "no_context": true
+    },
+    {
+      "id": "E04",
+      "category": "direct",
+      "answerable": true,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 1,
+      "evidence_rank": 1,
+      "valid_citations": 1,
+      "no_context": false
+    },
+    {
+      "id": "E05",
+      "category": "direct",
+      "answerable": true,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 1,
+      "evidence_rank": 1,
+      "valid_citations": 1,
+      "no_context": false
+    },
+    {
+      "id": "E06",
+      "category": "direct",
+      "answerable": true,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 1,
+      "evidence_rank": 1,
+      "valid_citations": 1,
+      "no_context": false
+    },
+    {
+      "id": "E07",
+      "category": "paraphrase",
+      "answerable": true,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 0,
+      "evidence_rank": null,
+      "valid_citations": 0,
+      "no_context": true
+    },
+    {
+      "id": "E08",
+      "category": "paraphrase",
+      "answerable": true,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 0,
+      "evidence_rank": null,
+      "valid_citations": 0,
+      "no_context": true
+    },
+    {
+      "id": "E09",
+      "category": "unanswerable",
+      "answerable": false,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 0,
+      "evidence_rank": null,
+      "valid_citations": 0,
+      "no_context": true
+    },
+    {
+      "id": "E10",
+      "category": "unanswerable",
+      "answerable": false,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 1,
+      "evidence_rank": null,
+      "valid_citations": 1,
+      "no_context": false
+    },
+    {
+      "id": "E11",
+      "category": "unanswerable",
+      "answerable": false,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 1,
+      "evidence_rank": null,
+      "valid_citations": 1,
+      "no_context": false
+    },
+    {
+      "id": "E12",
+      "category": "unanswerable",
+      "answerable": false,
+      "api_ok": true,
+      "http_status": 200,
+      "retrieved": 0,
+      "evidence_rank": null,
+      "valid_citations": 0,
+      "no_context": true
+    }
+  ]
+}

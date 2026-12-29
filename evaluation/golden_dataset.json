@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "description": "Synthetic knowledge base retrieval evaluation",
+  "top_k": 3,
+  "cases": [
+    {
+      "id": "E01",
+      "category": "direct",
+      "query": "What is the recovery checklist?",
+      "answerable": true,
+      "expected_source": "it_incident.md",
+      "expected_line": 7,
+      "required_evidence": [
+        "submit one demo job",
+        "confirm exactly one receipt",
+        "resume the queue"
+      ]
+    },
+    {
+      "id": "E02",
+      "category": "direct",
+      "query": "How many demo jobs should be submitted?",
+      "answerable": true,
+      "expected_source": "it_incident.md",
+      "expected_line": 7,
+      "required_evidence": [
+        "submit one demo job"
+      ]
+    },
+    {
+      "id": "E03",
+      "category": "direct",
+      "query": "How many receipts must be confirmed?",
+      "answerable": true,
+      "expected_source": "it_incident.md",
+      "expected_line": 7,
+      "required_evidence": [
+        "confirm exactly one receipt"
+      ]
+    },
+    {
+      "id": "E04",
+      "category": "direct",
+      "query": "When should the queue be resumed?",
+      "answerable": true,
+      "expected_source": "it_incident.md",
+      "expected_line": 7,
+      "required_evidence": [
+        "confirm exactly one receipt",
+        "resume the queue"
+      ]
+    },
+    {
+      "id": "E05",
+      "category": "direct",
+      "query": "What should happen if the receipt is missing?",
+      "answerable": true,
+      "expected_source": "it_incident.md",
+      "expected_line": 7,
+      "required_evidence": [
+        "receipt is missing",
+        "keep the queue paused"
+      ]
+    },
+    {
+      "id": "E06",
+      "category": "direct",
+      "query": "What kind of training data does the document contain?",
+      "answerable": true,
+      "expected_source": "it_incident.md",
+      "expected_line": 3,
+      "required_evidence": [
+        "synthetic training data"
+      ]
+    },
+    {
+      "id": "E07",
+      "category": "paraphrase",
+      "query": "What should we do when the acknowledgment never arrives?",
+      "answerable": true,
+      "expected_source": "it_incident.md",
+      "expected_line": 7,
+      "required_evidence": [
+        "keep the queue paused"
+      ]
+    },
+    {
+      "id": "E08",
+      "category": "paraphrase",
+      "query": "After verifying a single acknowledgment, may processing continue?",
+      "answerable": true,
+      "expected_source": "it_incident.md",
+      "expected_line": 7,
+      "required_evidence": [
+        "confirm exactly one receipt",
+        "resume the queue"
+      ]
+    },
+    {
+      "id": "E09",
+      "category": "unanswerable",
+      "query": "What are the cafeteria opening hours?",
+      "answerable": false,
+      "expected_source": null,
+      "expected_line": null,
+      "required_evidence": []
+    },
+    {
+      "id": "E10",
+      "category": "unanswerable",
+      "query": "What is the timeout in seconds for receiving the receipt?",
+      "answerable": false,
+      "expected_source": null,
+      "expected_line": null,
+      "required_evidence": []
+    },
+    {
+      "id": "E11",
+      "category": "unanswerable",
+      "query": "Who must approve the recovery checklist?",
+      "answerable": false,
+      "expected_source": null,
+      "expected_line": null,
+      "required_evidence": []
+    },
+    {
+      "id": "E12",
+      "category": "unanswerable",
+      "query": "What encryption algorithm protects the database?",
+      "answerable": false,
+      "expected_source": null,
+      "expected_line": null,
+      "required_evidence": []
+    }
+  ]
+}
