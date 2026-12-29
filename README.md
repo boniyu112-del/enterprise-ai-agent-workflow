@@ -333,3 +333,24 @@ See [RAG Evaluation Guide](docs/rag_evaluation.md).
 These results apply to the fixed synthetic evaluation dataset.
 Query expansion is evaluated experimentally and does not change
 the production RAG API behavior.
+
+## AI Security and Guardrails
+
+The LLM Gateway includes a deterministic text security layer.
+
+- English and Chinese prompt-injection risk detection.
+- Pattern-based sensitive data redaction.
+- Input redaction before provider invocation.
+- Response text redaction before returning results.
+- Security rejection before API budget reservation.
+- Request-size validation after redaction.
+- Offline security regression tests.
+
+The project contains 89 automated tests, including 30
+new security tests.
+
+See [AI Security Guide](docs/ai_security.md).
+
+These controls provide a limited defensive layer and
+do not constitute comprehensive prompt-injection protection
+or production-grade authorization.
