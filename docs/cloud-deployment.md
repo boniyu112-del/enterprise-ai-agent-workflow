@@ -1,4 +1,4 @@
-# Cloud Deployment Lab
+# Containerized Deployment & Commercial LLM Integration
 
 ## Overview
 
@@ -154,7 +154,6 @@ The original tool validation rules were not weakened.
 This record covers local Docker deployment and commercial
 LLM integration.
 
-Remote cloud deployment has not yet been validated.
 The current example is not a production-ready service.
 
 The knowledge retrieval implementation uses lexical search.

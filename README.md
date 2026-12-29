@@ -7,6 +7,49 @@ LLM tool calling, MCP, and speech-based interaction.
 The project uses synthetic knowledge-base data and local inference.
 No paid LLM API was required for the demonstrated test runs.
 
+## Version 2.0.0 ? Containerized Deployment & Commercial LLM Integration
+
+This release extends the original AI Agent and Voice Assistant
+with a containerized multi-service architecture and interchangeable
+local and commercial LLM integrations.
+
+### Deployment and Engineering Highlights
+
+- Four independent Docker services: n8n, FastAPI, RAG, and LLM Gateway.
+- Local inference with Ollama and Qwen3.
+- Commercial LLM integration with OpenAI GPT-6 Luna.
+- Provider-compatible request and response normalization.
+- MCP tool orchestration and knowledge-grounded responses.
+- Docker Secrets for API credential management.
+- Persistent SQLite API request-attempt accounting.
+- Request size and output token limits.
+- Non-root container execution and service health checks.
+- Automated workflow preparation for both LLM modes.
+- Windows voice recognition, speech synthesis, and audio playback.
+
+### Validation
+
+| Component | Result |
+|---|---|
+| Backend and RAG | 9 tests passed |
+| LLM Adapter | 10 tests passed |
+| LLM Gateway | 9 tests passed |
+| **Total regression tests** | **28 passed** |
+| Four-service Docker deployment | PASS |
+| Commercial LLM and tool calling | PASS |
+| AI Agent + MCP + RAG | PASS |
+| Voice Assistant end-to-end | PASS |
+
+Validation was performed in a local Docker environment
+with real commercial LLM requests.
+
+[Containerized Deployment Guide](docs/cloud-deployment.md)
+
+The commercial LLM gateway is disabled by default.
+API credentials must be supplied separately.
+
+---
+
 ## Key Features
 
 - 10 importable n8n workflows
@@ -88,7 +131,7 @@ enterprise-ai-agent-workflow/
 ??? README.md
 ```
 
-## Getting Started
+## Getting Started ? Original Local Setup
 
 The tested environment is Windows with Docker Desktop,
 Windows PowerShell, Python 3.13 and Ollama.
@@ -186,7 +229,7 @@ The test webhooks must be restarted for each demonstration.
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
 ```
 
-## Validation Results
+## Initial Release Validation Results
 
 | Validation | Result |
 |---|---|
