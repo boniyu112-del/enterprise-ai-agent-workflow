@@ -3,6 +3,9 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(title="n8n FastAPI Learning Lab")
 
+from src.metrics import install_monitoring
+install_monitoring(app, service="backend")
+
 
 class TaskRequest(BaseModel):
     task_id: str

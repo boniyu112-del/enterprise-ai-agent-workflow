@@ -10,6 +10,21 @@ LLM tool calling, MCP, and speech-based interaction.
 The project uses synthetic knowledge-base data and local inference.
 No paid LLM API was required for the demonstrated test runs.
 
+## Version 2.2.0 - AI Observability & Prometheus Monitoring
+
+- Structured JSON request logging.
+- Unique request IDs.
+- HTTP request latency and error monitoring.
+- Prometheus request counters and latency histograms.
+- Unified monitoring across three Python services.
+- Containerized Prometheus monitoring.
+- 43 automated regression tests passed.
+- Offline monitoring validation.
+
+[Observability Guide](docs/observability.md)
+
+---
+
 ## Version 2.1.0 - CI/CD Engineering Pipeline
 
 ### Continuous Integration
