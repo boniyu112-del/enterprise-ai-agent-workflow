@@ -1,0 +1,275 @@
+{
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "benchmark_type": "paired_in_process_asgi",
+  "requests_per_run": 120,
+  "rounds": 3,
+  "total_requests": 1440,
+  "response_equivalence": true,
+  "results": [
+    {
+      "requests": 120,
+      "concurrency": 1,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 1.9102,
+      "requests_per_second": 62.82,
+      "p50_ms": 14.215,
+      "p95_ms": 24.313,
+      "p99_ms": 40.681,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "uncached",
+      "round": 1
+    },
+    {
+      "requests": 120,
+      "concurrency": 1,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 2.0343,
+      "requests_per_second": 58.99,
+      "p50_ms": 16.667,
+      "p95_ms": 21.285,
+      "p99_ms": 25.432,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "cached",
+      "round": 1
+    },
+    {
+      "requests": 120,
+      "concurrency": 1,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 1.6727,
+      "requests_per_second": 71.74,
+      "p50_ms": 13.564,
+      "p95_ms": 18.398,
+      "p99_ms": 23.748,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "cached",
+      "round": 2
+    },
+    {
+      "requests": 120,
+      "concurrency": 1,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 1.535,
+      "requests_per_second": 78.18,
+      "p50_ms": 12.575,
+      "p95_ms": 16.965,
+      "p99_ms": 19.012,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "uncached",
+      "round": 2
+    },
+    {
+      "requests": 120,
+      "concurrency": 1,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 1.5358,
+      "requests_per_second": 78.13,
+      "p50_ms": 12.676,
+      "p95_ms": 16.116,
+      "p99_ms": 18.957,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "uncached",
+      "round": 3
+    },
+    {
+      "requests": 120,
+      "concurrency": 1,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 2.2594,
+      "requests_per_second": 53.11,
+      "p50_ms": 17.802,
+      "p95_ms": 24.259,
+      "p99_ms": 27.553,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "cached",
+      "round": 3
+    },
+    {
+      "requests": 120,
+      "concurrency": 8,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 1.3436,
+      "requests_per_second": 89.32,
+      "p50_ms": 86.481,
+      "p95_ms": 111.917,
+      "p99_ms": 119.534,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "uncached",
+      "round": 1
+    },
+    {
+      "requests": 120,
+      "concurrency": 8,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 1.2502,
+      "requests_per_second": 95.99,
+      "p50_ms": 78.805,
+      "p95_ms": 112.047,
+      "p99_ms": 132.624,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "cached",
+      "round": 1
+    },
+    {
+      "requests": 120,
+      "concurrency": 8,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 1.2585,
+      "requests_per_second": 95.35,
+      "p50_ms": 74.69,
+      "p95_ms": 126.638,
+      "p99_ms": 132.896,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "cached",
+      "round": 2
+    },
+    {
+      "requests": 120,
+      "concurrency": 8,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 2.291,
+      "requests_per_second": 52.38,
+      "p50_ms": 107.867,
+      "p95_ms": 385.088,
+      "p99_ms": 409.387,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "uncached",
+      "round": 2
+    },
+    {
+      "requests": 120,
+      "concurrency": 8,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 2.1846,
+      "requests_per_second": 54.93,
+      "p50_ms": 140.518,
+      "p95_ms": 190.569,
+      "p99_ms": 205.984,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "uncached",
+      "round": 3
+    },
+    {
+      "requests": 120,
+      "concurrency": 8,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 1.8339,
+      "requests_per_second": 65.44,
+      "p50_ms": 116.006,
+      "p95_ms": 137.88,
+      "p99_ms": 144.826,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      },
+      "mode": "cached",
+      "round": 3
+    }
+  ],
+  "summary": [
+    {
+      "concurrency": 1,
+      "uncached": {
+        "requests_per_second": 78.13,
+        "p50_ms": 12.676,
+        "p95_ms": 16.965,
+        "p99_ms": 19.012
+      },
+      "cached": {
+        "requests_per_second": 58.99,
+        "p50_ms": 16.667,
+        "p95_ms": 21.285,
+        "p99_ms": 25.432
+      },
+      "rps_change_pct": -24.5,
+      "p95_change_pct": 25.46
+    },
+    {
+      "concurrency": 8,
+      "uncached": {
+        "requests_per_second": 54.93,
+        "p50_ms": 107.867,
+        "p95_ms": 190.569,
+        "p99_ms": 205.984
+      },
+      "cached": {
+        "requests_per_second": 95.35,
+        "p50_ms": 78.805,
+        "p95_ms": 126.638,
+        "p99_ms": 132.896
+      },
+      "rps_change_pct": 73.58,
+      "p95_change_pct": -33.55
+    }
+  ]
+}

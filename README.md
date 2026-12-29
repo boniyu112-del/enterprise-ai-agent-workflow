@@ -372,3 +372,19 @@ including 25 new reliability tests.
 See [Reliability Guide](docs/reliability.md).
 
 Commercial model requests are not automatically retried.
+
+
+## RAG Performance Engineering
+
+- Reproducible ASGI performance benchmarks.
+- Throughput and P50/P95/P99 latency measurements.
+- Content-based bounded index caching.
+- Paired cache experiments covering 1,440 requests.
+- Verified retrieval response equivalence.
+- Experimental caching disabled by default.
+
+The paired experiment observed higher throughput at
+concurrency 8 but lower throughput at concurrency 1.
+Results are environment-specific and caching remains opt-in.
+
+See [Performance Engineering Guide](docs/performance.md).
