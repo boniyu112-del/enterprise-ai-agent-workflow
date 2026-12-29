@@ -1,5 +1,8 @@
 # Enterprise AI Agent Workflow & Voice Assistant
 
+> **Engineering Portfolio Walkthrough:** [Architecture, demonstration and validation evidence](docs/portfolio_walkthrough.md)
+
+
 [![CI](https://github.com/boniyu112-del/enterprise-ai-agent-workflow/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/boniyu112-del/enterprise-ai-agent-workflow/actions/workflows/ci.yaml)
 
 
