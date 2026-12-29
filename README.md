@@ -309,3 +309,27 @@ and limitations.
 
 This is an AI application engineering portfolio prototype,
 not a production-ready enterprise assistant.
+
+## RAG Evaluation and Quality Assurance
+
+The project includes a reproducible offline retrieval evaluation
+framework with 12 synthetic evaluation cases.
+
+| Metric | Baseline | Query Expansion |
+|---|---:|---:|
+| Hit@1 | 50% | 100% |
+| Hit@3 | 62.5% | 100% |
+| MRR@3 | 56.25% | 100% |
+| Citation validity | 100% | 100% |
+| Negative no-context rate | 50% | 50% |
+| API errors | 0 | 0 |
+
+Run the quality gate:
+
+    python -B -m scripts.check_rag_quality
+
+See [RAG Evaluation Guide](docs/rag_evaluation.md).
+
+These results apply to the fixed synthetic evaluation dataset.
+Query expansion is evaluated experimentally and does not change
+the production RAG API behavior.

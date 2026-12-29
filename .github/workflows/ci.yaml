@@ -44,6 +44,9 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
 
+      - name: RAG Quality Gate
+        run: python -B -m scripts.check_rag_quality
+
       - name: Run regression tests
         run: python -B -m unittest discover -s tests -v
 
