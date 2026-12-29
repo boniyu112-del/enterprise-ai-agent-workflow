@@ -1,0 +1,145 @@
+name: CI - Automated Tests
+
+on:
+  push:
+    branches:
+      - main
+      - ci-cd-lab
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+
+    env:
+      LLM_ENABLE_LIVE: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run regression tests
+        run: python -B -m unittest discover -s tests -v
+
+  docker-build:
+    name: Docker Build and Integration Tests
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      COMPOSE_PROJECT_NAME: ci-ai-agent
+      COMPOSE_FILE: compose.yaml:compose.n8n.yaml:compose.llm.yaml
+      LLM_ENABLE_LIVE: "0"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Validate Compose
+        run: docker compose config --quiet
+
+      - name: Build and start containers
+        run: docker compose up -d --build --wait --wait-timeout 120
+
+      - name: Container status
+        run: docker compose ps
+
+      - name: Backend health check
+        run: curl --fail http://127.0.0.1:18081/health
+
+      - name: RAG health check
+        run: curl --fail http://127.0.0.1:18082/health
+
+      - name: n8n health check
+        run: curl --fail --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:18083/healthz
+
+      - name: Internal network and LLM safety check
+        run: |
+          docker compose exec -T n8n node -e "async function main(){for(const u of ['http://backend:8000/health','http://rag:8000/health','http://llm:8000/health']){const r=await fetch(u);const d=await r.json();if(!r.ok||d.status!=='ok')throw new Error(u);if(u.includes('llm:')&&d.provider_enabled!==false)throw new Error('Live API enabled');console.log(u,JSON.stringify(d))}const p=await fetch('http://llm:8000/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:'offline test'}]})});if(p.status!==503)throw new Error('Live API safety check failed');console.log('LLM SAFETY: PASS')}main().catch(e=>{console.error(e);process.exit(1)})"
+
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose logs --tail 100
+
+      - name: Clean up CI containers
+        if: always()
+        run: docker compose down -v
+
+  package:
+    name: Continuous Delivery Package
+    needs: docker-build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Create delivery package
+        shell: bash
+        run: |
+          mkdir -p dist
+
+          git archive \
+            --format=zip \
+            --prefix=enterprise-ai-agent-workflow/ \
+            --output=dist/enterprise-ai-agent-workflow.zip \
+            "$GITHUB_SHA"
+
+          printf 'Commit: %s\nRun ID: %s\nRun Attempt: %s\n' \
+            "$GITHUB_SHA" \
+            "$GITHUB_RUN_ID" \
+            "$GITHUB_RUN_ATTEMPT" \
+            > dist/build-info.txt
+
+      - name: Generate and verify SHA256 checksum
+        shell: bash
+        run: |
+          cd dist
+
+          sha256sum enterprise-ai-agent-workflow.zip \
+            > SHA256SUMS.txt
+
+          sha256sum -c SHA256SUMS.txt
+
+          unzip -t enterprise-ai-agent-workflow.zip
+
+      - name: Upload delivery artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: enterprise-ai-agent-delivery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/
+          retention-days: 3
+          if-no-files-found: error

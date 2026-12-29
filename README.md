@@ -1,11 +1,47 @@
 # Enterprise AI Agent Workflow & Voice Assistant
 
+[![CI](https://github.com/boniyu112-del/enterprise-ai-agent-workflow/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/boniyu112-del/enterprise-ai-agent-workflow/actions/workflows/ci.yaml)
+
+
 A locally hosted AI application engineering portfolio project
 that integrates workflow automation, REST APIs, knowledge retrieval,
 LLM tool calling, MCP, and speech-based interaction.
 
 The project uses synthetic knowledge-base data and local inference.
 No paid LLM API was required for the demonstrated test runs.
+
+## Version 2.1.0 - CI/CD Engineering Pipeline
+
+### Continuous Integration
+
+- GitHub Actions automated CI pipeline.
+- Cross-platform Python 3.13 testing on Linux and Windows.
+- 28 automated regression tests.
+- Docker Compose configuration validation.
+- Four-service container build and integration checks.
+- Internal network and service health validation.
+- Offline commercial LLM safety checks.
+- Node.js 24-compatible GitHub Actions.
+
+### Continuous Delivery
+
+- Automated source package generation.
+- SHA256 integrity verification.
+- Build metadata and commit traceability.
+- GitHub Actions artifact publishing.
+- Delivery gated by successful integration tests.
+
+### Repository Governance
+
+- Pull request-based development workflow.
+- Protected main branch.
+- Required cross-platform and Docker integration checks.
+
+CI runs without commercial LLM API credentials.
+Delivery produces verified source artifacts rather than
+automatically deploying to a remote production server.
+
+---
 
 ## Version 2.0.0 ? Containerized Deployment & Commercial LLM Integration
 
