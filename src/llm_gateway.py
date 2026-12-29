@@ -15,6 +15,13 @@ from src.llm_adapter import (
     from_openai_response
 )
 
+from .chat_security import (
+    UnsafePrompt,
+    UnsupportedChatContent,
+    secure_chat_request,
+    secure_provider_response,
+)
+
 MAX_REQUEST_BYTES = 32768
 MAX_RESPONSE_BYTES = 262144
 
@@ -125,6 +132,27 @@ def create_app(transport=None, budget=None):
             )
 
         try:
+            payload = secure_chat_request(payload)
+
+        except UnsafePrompt:
+            raise HTTPException(
+                status_code=403,
+                detail="Request rejected by security policy"
+            )
+
+        except UnsupportedChatContent:
+            raise HTTPException(
+                status_code=422,
+                detail="Unsupported message content"
+            )
+
+        if len(json.dumps(payload).encode("utf-8")) > MAX_REQUEST_BYTES:
+            raise HTTPException(
+                status_code=413,
+                detail="Request too large after redaction"
+            )
+
+        try:
             allowed = budget.reserve()
 
         except sqlite3.Error:
@@ -141,6 +169,15 @@ def create_app(transport=None, budget=None):
 
         try:
             upstream = transport(payload)
+            try:
+                upstream = secure_provider_response(upstream)
+
+            except UnsupportedChatContent:
+                raise HTTPException(
+                    status_code=502,
+                    detail="Invalid LLM response"
+                )
+
             return from_openai_response(upstream)
 
         except TimeoutError:
