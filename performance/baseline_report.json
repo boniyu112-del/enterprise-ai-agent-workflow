@@ -1,0 +1,55 @@
+{
+  "python": "3.13.14",
+  "platform": "Windows",
+  "mode": "in_process_asgi",
+  "workload": [
+    [
+      "recovery checklist",
+      "ok"
+    ],
+    [
+      "synthetic training data",
+      "ok"
+    ],
+    [
+      "cafeteria opening hours",
+      "no_match"
+    ]
+  ],
+  "results": [
+    {
+      "requests": 120,
+      "concurrency": 1,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 1.0677,
+      "requests_per_second": 112.39,
+      "p50_ms": 7.336,
+      "p95_ms": 14.936,
+      "p99_ms": 18.616,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      }
+    },
+    {
+      "requests": 120,
+      "concurrency": 8,
+      "successful_requests": 120,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_seconds": 0.6851,
+      "requests_per_second": 175.17,
+      "p50_ms": 43.299,
+      "p95_ms": 57.762,
+      "p99_ms": 67.014,
+      "response_fingerprints": {
+        "recovery checklist": "182011e24d03e9cd3905ee3e37e77ded9e2c7d0f3a43d6a21d6b3c897a8bab9c",
+        "synthetic training data": "160bf4fa4ff22046e7c83c093831586d917978e295c2734f15a5d2c4550180f9",
+        "cafeteria opening hours": "30a146fd8a892c9824d2654edfbb3345523f25f3cfe694b05827358b3927d735"
+      }
+    }
+  ]
+}

@@ -7,6 +7,11 @@ from pydantic import BaseModel, Field
 app = FastAPI(title="Portfolio Knowledge Search API")
 
 from src.metrics import install_monitoring
+
+from os import getenv as _cache_getenv
+from .rag_cache import build_index
+from .rag_cache import indexed_lines as cached_indexed_lines
+
 install_monitoring(app, service="rag")
 
 KB_ROOT = (
@@ -36,20 +41,29 @@ def health():
     return {"status": "ok"}
 
 
+def indexed_lines(path, tokenize):
+    if _cache_getenv("RAG_INDEX_CACHE", "0") == "1":
+        return cached_indexed_lines(path, tokenize)
+
+    return build_index(
+        path.read_text(encoding="utf-8"),
+        tokenize,
+    )
+
+
 @app.post("/search")
 def search(request: SearchRequest):
     terms = tokenize(request.query)
     results = []
 
     for path in sorted(KB_ROOT.glob("*.md")):
-        document = path.read_text(encoding="utf-8")
         offset = 0
 
-        for line_no, raw_line in enumerate(
-            document.splitlines(keepends=True), start=1
+        for line_no, raw_line, indexed_terms in indexed_lines(
+            path, tokenize
         ):
             line = raw_line.rstrip("\r\n")
-            score = len(terms & tokenize(line))
+            score = len(terms & indexed_terms)
 
             if score > 0:
                 results.append({
