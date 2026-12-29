@@ -388,3 +388,18 @@ concurrency 8 but lower throughput at concurrency 1.
 Results are environment-specific and caching remains opt-in.
 
 See [Performance Engineering Guide](docs/performance.md).
+
+
+## AI Agent Tool Governance
+
+- Explicit tool registry and risk classification.
+- Default-deny, per-agent tool permissions.
+- Strict parameter validation and controlled execution.
+- Human approval with expiry and single-use consumption.
+- Structured audit events with approval correlation.
+- End-to-end synthetic tool governance simulation.
+
+The implementation is a standalone local simulation.
+Existing n8n/MCP workflows are not modified.
+
+See [Tool Governance Guide](docs/tool_governance.md).

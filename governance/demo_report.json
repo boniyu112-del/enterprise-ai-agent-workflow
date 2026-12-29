@@ -1,0 +1,116 @@
+{
+  "mode": "local_synthetic_simulation",
+  "status": "PASS",
+  "simulated_records_created": 1,
+  "audit_events": 12,
+  "audit": [
+    {
+      "event_id": "c150ce14e0ac4419ad7d7e264aac5b88",
+      "timestamp": "2026-12-29T11:21:48.028409+00:00",
+      "action": "execute",
+      "outcome": "denied",
+      "actor": "research_agent",
+      "tool": "create_record",
+      "approval_ref": null
+    },
+    {
+      "event_id": "259235ff2a994ab3831775f5fc57889b",
+      "timestamp": "2026-12-29T11:21:48.028567+00:00",
+      "action": "execute",
+      "outcome": "invalid_arguments",
+      "actor": "research_agent",
+      "tool": "search",
+      "approval_ref": null
+    },
+    {
+      "event_id": "941145a9446e496d80fda6ae13ba08ad",
+      "timestamp": "2026-12-29T11:21:48.028662+00:00",
+      "action": "execute",
+      "outcome": "success",
+      "actor": "research_agent",
+      "tool": "search",
+      "approval_ref": null
+    },
+    {
+      "event_id": "4a408e3d7c4f48fd93649cd3cac1f0bc",
+      "timestamp": "2026-12-29T11:21:48.028911+00:00",
+      "action": "request_approval",
+      "outcome": "success",
+      "actor": "operator_agent",
+      "tool": "create_record",
+      "approval_ref": "21c346a6ca0cf50f775a28c0"
+    },
+    {
+      "event_id": "fcb7ed6563804089b6f3bfab0ec691ad",
+      "timestamp": "2026-12-29T11:21:48.029796+00:00",
+      "action": "execute",
+      "outcome": "denied",
+      "actor": "operator_agent",
+      "tool": "create_record",
+      "approval_ref": "21c346a6ca0cf50f775a28c0"
+    },
+    {
+      "event_id": "26856f17f51f4c58a39090e92283a5a4",
+      "timestamp": "2026-12-29T11:21:48.029941+00:00",
+      "action": "review",
+      "outcome": "success",
+      "actor": "reviewer",
+      "tool": null,
+      "approval_ref": "21c346a6ca0cf50f775a28c0"
+    },
+    {
+      "event_id": "2991b6b692cc4ae8b5c4089e0f772d65",
+      "timestamp": "2026-12-29T11:21:48.030081+00:00",
+      "action": "approve",
+      "outcome": "success",
+      "actor": "reviewer",
+      "tool": null,
+      "approval_ref": "21c346a6ca0cf50f775a28c0"
+    },
+    {
+      "event_id": "8b3193aee37d4fd1a47c99016a44cf83",
+      "timestamp": "2026-12-29T11:21:48.030251+00:00",
+      "action": "execute",
+      "outcome": "success",
+      "actor": "operator_agent",
+      "tool": "create_record",
+      "approval_ref": "21c346a6ca0cf50f775a28c0"
+    },
+    {
+      "event_id": "94dc61f2c7db4b1d9ab816e533c9ea6f",
+      "timestamp": "2026-12-29T11:21:48.030390+00:00",
+      "action": "execute",
+      "outcome": "denied",
+      "actor": "operator_agent",
+      "tool": "create_record",
+      "approval_ref": "21c346a6ca0cf50f775a28c0"
+    },
+    {
+      "event_id": "9bb1790858454675833e03792691f317",
+      "timestamp": "2026-12-29T11:21:48.030564+00:00",
+      "action": "request_approval",
+      "outcome": "success",
+      "actor": "operator_agent",
+      "tool": "create_record",
+      "approval_ref": "227ff6984dd96eda2840374f"
+    },
+    {
+      "event_id": "74b372e585044b30b6930079fc5daf49",
+      "timestamp": "2026-12-29T11:21:48.030676+00:00",
+      "action": "reject",
+      "outcome": "success",
+      "actor": "reviewer",
+      "tool": null,
+      "approval_ref": "227ff6984dd96eda2840374f"
+    },
+    {
+      "event_id": "1810a0686de04f93b43754c7c9817abb",
+      "timestamp": "2026-12-29T11:21:48.030991+00:00",
+      "action": "execute",
+      "outcome": "denied",
+      "actor": "operator_agent",
+      "tool": "create_record",
+      "approval_ref": "227ff6984dd96eda2840374f"
+    }
+  ]
+}
