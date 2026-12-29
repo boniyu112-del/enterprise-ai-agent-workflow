@@ -354,3 +354,21 @@ See [AI Security Guide](docs/ai_security.md).
 These controls provide a limited defensive layer and
 do not constitute comprehensive prompt-injection protection
 or production-grade authorization.
+
+## AI Agent Reliability and Resilience
+
+- Bounded retry with exponential backoff for explicitly
+  repeatable operations.
+- Thread-safe, process-local circuit breaker.
+- Single-probe recovery after a cooldown period.
+- HTTP 503 degradation with Retry-After.
+- Circuit rejection before API budget reservation.
+- Simulated fault injection with real adapters and
+  temporary SQLite budget databases.
+
+The project includes 114 automated regression tests,
+including 25 new reliability tests.
+
+See [Reliability Guide](docs/reliability.md).
+
+Commercial model requests are not automatically retried.
